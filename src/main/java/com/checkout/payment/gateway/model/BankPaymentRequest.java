@@ -11,22 +11,6 @@ public record BankPaymentRequest(
     int amount,
     String cvv) {
 
-  public static BankPaymentRequest from(PostPaymentRequest request) {
-    String formattedExpiry = String.format(
-        "%02d/%d",
-        request.expiryMonth(),
-        request.expiryYear()
-    );
-
-    return new BankPaymentRequest(
-        request.cardNumber(),
-        formattedExpiry,
-        request.currency(),
-        request.amount(),
-        request.cvv()
-    );
-  }
-
   @Override
   public String toString() {
     return "BankPaymentRequest{" +
